@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Booth Cebu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand-wrap">
+        <button class="brand" type="button" id="home">PIXEL BOOTH <span>CEBU</span></button>
+        <span class="small">Built by <a href="https://github.com/ziamee" target="_blank" rel="noopener noreferrer">@ziamee</a></span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#films">Films</a>
+        <a href="#key">Key</a>
+      </nav>
+    </header>
+
+    <main class="main" id="start">
+      <div class="booth" aria-hidden="true"><div class="screen">STEP IN</div></div>
+      <h1 class="title">Be the star of Cebu</h1>
+      <p class="lede">Your face goes on a pixel hero. Pick a spot in Cebu and watch yourself run, swim, dance or splash there. Add a Gemini key to turn it into a real photo or video.</p>
+      <button class="btn" type="button" id="step-inside">Step inside</button>
+    </main>
+
+    <main class="main" id="photo" hidden>
+      <h1 class="title">First, your face</h1>
+      <p class="lede">A front-facing selfie works best. It stays on this device unless you use Gemini.</p>
+      <div class="drop">
+        <strong>Upload a selfie</strong>
+        <p class="small">Tap here or drop a photo.</p>
+      </div>
+      <button class="btn ghost" type="button" id="webcam">Use webcam</button>
+      <div class="row">
+        <button class="link" type="button" id="sample">Use a sample face</button>
+        <button class="btn" type="button" id="next" disabled>Next</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

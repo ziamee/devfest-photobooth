@@ -1,0 +1,104 @@
+# ============================================================
+# SECRETS & PRIVATE DATA — never commit these
+# ============================================================
+
+# Environment files (API keys, GCP project IDs, etc.)
+.env
+.env.*
+**/.env
+**/.env.*
+# ...but keep the safe templates
+!.env.example
+!**/.env.example
+
+# Google Cloud / service account credentials
+*-key.json
+*_key.json
+service-account*.json
+service_account*.json
+credentials*.json
+client_secret*.json
+application_default_credentials.json
+.gcloud/
+.config/gcloud/
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+
+# Terraform state & variable files (can contain secrets)
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+.terraform.lock.hcl
+my_env.tfvars
+
+# Deployment metadata
+deployment_metadata.json
+deployment_metadata.json.lock
+
+# Saved chats / agent session data (may contain user conversations)
+.saved_chats
+.adk/
+.google-agents-cli/
+.persist_vector_store
+
+# Photobooth captures (photos of real people — personal data)
+captures/
+photos/
+uploads/
+output/
+outputs/
+gemini_photobooth/**/*.jpg
+gemini_photobooth/**/*.jpeg
+gemini_photobooth/**/*.png
+gemini_photobooth/**/*.webp
+gemini_photobooth/**/*.mp4
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# ENVIRONMENTS & BUILD ARTIFACTS
+# ============================================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+node_modules/
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# ============================================================
+# OS / EDITOR
+# ============================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Downloaded workshop archives
+*.zip

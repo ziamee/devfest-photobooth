@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Booth Cebu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+<style>
+/* Pixel Booth Cebu: the design system. Use these tokens and classes; don't add new
+   colors or fonts. See docs/CONTRIBUTING.md. */
+:root {
+  --color-bg: #fbf6ec;
+  --color-ink: #23212b;
+  --color-muted: #6b6676;
+  --color-line: #e7dfcf;
+  --color-yellow: #ffcf4a;
+  --color-teal: #2ec4b6;
+  --color-pink: #ef476f;
+  --color-blue: #3a86ff;
+  --font-pixel: "Pixelify Sans", "Courier New", monospace;
+  --font-sans: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 16px 16px 48px; min-height: 100dvh; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-pixel); font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: .02em; background: none; border: 0; padding: 0; cursor: pointer; }
+.brand span { color: var(--color-pink); }
+.nav { display: flex; align-items: center; gap: 16px; }
+.nav a { font-family: var(--font-pixel); text-underline-offset: 3px; }
+
+.main { flex: 1; display: grid; place-items: center; text-align: center; gap: 16px; padding-block: 24px; }
+.booth { width: 180px; height: 220px; background: var(--color-yellow); border: 3px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-ink); display: grid; place-items: center; position: relative; }
+.booth::before { content: "SMILE!"; position: absolute; top: -28px; left: -12px; right: -12px; background: var(--color-pink); color: #fff; font-family: var(--font-pixel); font-size: 22px; border: 3px solid var(--color-ink); }
+.screen { width: 110px; height: 120px; background: var(--color-ink); color: var(--color-teal); font-family: var(--font-pixel); font-size: 14px; display: grid; place-items: center; }
+
+.title { font-family: var(--font-pixel); font-size: 32px; margin: 8px 0 0; }
+.lede { color: var(--color-muted); max-width: 32rem; margin: 0; }
+.btn { font-family: var(--font-pixel); font-size: 20px; background: var(--color-yellow); border: 3px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); padding: 10px 28px; cursor: pointer; }
+.btn.ghost { background: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.link { background: none; border: 0; padding: 0; font-family: var(--font-pixel); text-decoration: underline; cursor: pointer; }
+.drop { width: min(100%, 360px); border: 3px dashed var(--color-muted); padding: 20px; background: #fffdf8; }
+.row { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.small { font-size: 13px; color: var(--color-muted); }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div id="header-attribution">
+        <button class="brand" type="button" id="home">PIXEL BOOTH <span>CEBU</span></button>
+        <p class="small" style="margin: 0;">Built by <a href="https://github.com/ziamee" target="_blank" rel="noopener noreferrer">@ziamee</a></p>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#films">Films</a>
+        <a href="#key">Key</a>
+      </nav>
+    </header>
+
+    <main class="main" id="start">
+      <div class="booth" aria-hidden="true"><div class="screen">STEP IN</div></div>
+      <h1 class="title">Be the star of Cebu</h1>
+      <p class="lede">Your face goes on a pixel hero. Pick a spot in Cebu and watch yourself run, swim, dance or splash there. Add a Gemini key to turn it into a real photo or video.</p>
+      <button class="btn" type="button" id="step-inside">Step inside</button>
+    </main>
+
+    <main class="main" id="photo" hidden>
+      <h1 class="title">First, your face</h1>
+      <p class="lede">A front-facing selfie works best. It stays on this device unless you use Gemini.</p>
+      <div class="drop">
+        <strong>Upload a selfie</strong>
+        <p class="small">Tap here or drop a photo.</p>
+      </div>
+      <button class="btn ghost" type="button" id="webcam">Use webcam</button>
+      <div class="row">
+        <button class="link" type="button" id="sample">Use a sample face</button>
+        <button class="btn" type="button" id="next" disabled>Next</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
