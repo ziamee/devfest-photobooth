@@ -55,6 +55,18 @@ devfest-photobooth/
 You need Python 3.11–3.13, [uv](https://docs.astral.sh/uv/), Node.js (for the house-rule
 checker), git, and a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
+### Quick setup
+
+```bash
+./setup.sh          # checks tools, installs agents-cli, writes .env, installs packages
+./setup.sh --run    # same, then starts the agent playground
+```
+
+The script asks for your API key without showing it, saves it in `product-team/.env`
+(readable only by you and ignored by git), and checks that it works. It is safe to run again.
+
+### Manual setup
+
 **1. Set up the agents**
 
 ```bash
